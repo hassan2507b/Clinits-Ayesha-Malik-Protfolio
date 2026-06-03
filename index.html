@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYESHA MALIK  |  Creative Frontend Architect</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+       /* ===============================
+   1. VARIABLES (COLORS)
+================================ */
+:root {
+    --primary: #FFD700;
+    --secondary: #7000ff;
+    --accent: #00f2ff;
+    --bg: #000000;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+    --card-hover: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ===============================
+   2. RESET + GLOBAL
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ===============================
+   3. SCROLLBAR
+================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary), var(--secondary));
+    border-radius: 10px;
+}
+
+
+/* ===============================
+   4. CUSTOM CURSOR
+================================ */
+
+
+/* ===============================
+   5. BACKGROUND EFFECT
+================================ */
+.bg-mesh {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(112, 0, 255, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(0, 242, 255, 0.03) 0%, transparent 50%);
+
+    z-index: -1;
+}
+
+
+/* ===============================
+   6. SCROLL PROGRESS BAR
+================================ */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    box-shadow: 0 0 10px var(--primary);
+
+    z-index: 2000;
+}
+
+
+/* ===============================
+   7. NAVBAR
+================================ */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+
+    background: rgba(3, 0, 20, 0.7);
+    backdrop-filter: blur(15px);
+
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo { 
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    color: gold; /* solid golden color */
+    -webkit-text-fill-color: gold; /* for Safari/Chrome compatibility */
+    background: none; /* remove the gradient */
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+}
+
+
+/* ===============================
+   8. HERO SECTION
+================================ */
+section {
+    padding: 120px 10%;
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* stack h1 above p */
+    align-items: flex-start; /* left align text */
+    justify-content: center; /* vertical centering */
+    gap: 10px; /* small gap between h1 and p */
+    padding-top: 80px; /* increase this to move content lower */
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1px; /* spacing between h1 and p */
+    color: #fff;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    max-width: 600px;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+#ii {
+    height: 700px;
+    object-fit: contain;
+
+    position: relative;
+    right: -200px;
+    top: -70px; /* 👈 pehle -40 tha, ab thoda aur upar */
+
+    transform: scale(1.05);
+    transition: 0.3s ease;
+}
+/* ===============================
+   9. IMAGE CARD
+================================ */
+.img-card {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1/1;
+
+    background: linear-gradient(45deg, var(--glass), rgba(255,255,255,0.1));
+    border: 1px solid var(--border);
+
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    overflow: hidden;
+
+    animation: morph 8s ease-in-out infinite;
+    box-shadow: 0 0 50px rgba(112, 0, 255, 0.2);
+}
+
+.img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(110%);
+}
+
+@keyframes morph {
+    0%, 100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+    50% {
+        border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+    }
+}
+
+
+/* ===============================
+   10. SKILLS
+================================ */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.skill-card { 
+    background: var(--glass);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+
+    text-align: center;
+    transition: 0.5s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+}
+
+.skill-card i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+
+/* ===============================
+   11. SERVICES
+================================ */
+.service-box { 
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    transition: 0.4s;
+}
+
+.service-box:hover {
+    background: var(--card-hover);
+    border-color: var(--accent);
+}
+
+
+/* ===============================
+   12. PROJECTS
+================================ */
+.project-card { 
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+    height: 350px;
+    border: 1px solid var(--border);
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent, rgba(3, 0, 20, 0.95));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    
+    /* Pehle se niche chupa hua aur click disable */
+    transform: translateY(100%); 
+    opacity: 0;
+    transition: 0.4s ease-in-out;
+    pointer-events: none; /* <--- YE SABSE ZAROORI HAI (Click niche jane dega) */
+}
+
+.project-card:hover .project-overlay {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto; /* <--- Hover par click enable ho jayega */
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.1);
+    filter: blur(2px);
+}
+
+
+/* ===============================
+   13. BUTTONS
+================================ */
+.btn {
+    padding: 16px 35px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #000;
+}
+
+
+/* ===============================
+   14. WHATSAPP BUTTON
+================================ */
+.whatsapp-float { 
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+
+    background: #25d366;
+    color: #fff;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+    z-index: 1000;
+}
+
+
+/* ===============================
+   15. BURGER MENU + SIDEBAR
+================================ */
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--primary);
+    cursor: pointer;
+    z-index: 1100;
+}
+
+#nav-links {
+    transition: 0.4s;
+    
+}
+
+
+/* ===============================
+   16. RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    #nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 260px;
+        height: 100vh;
+
+        background: rgba(3, 0, 20, 0.95);
+        backdrop-filter: blur(20px);
+
+        flex-direction: column;
+        padding-top: 100px;
+        align-items: center;
+        gap: 30px;
+
+        border-left: 1px solid var(--border);
+    }
+
+    #nav-links.active {
+        right: 0;
+    }
+
+    #nav-links a {
+        font-size: 1rem;
+    }
+}
+/* ===============================
+   16. RESPONSIVE (MOBILE OPTIMIZED)
+================================ */
+@media (max-width: 992px) {
+    /* Side paddings ko mobile ke hisab se kam kiya */
+    section {
+        padding: 80px 5%;
+    }
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    /* Desktop menu ko hide kiya */
+    nav ul {
+        display: none !important; 
+    }
+
+    /* Hamburger icon ko show kiya */
+    .menu-icon {
+        display: block;
+    }
+
+    /* Mobile Sidebar Menu Settings */
+    #nav-links {
+        display: flex !important; /* Force flex layouts for sidebar items */
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 30px;
+        
+        position: fixed;
+        top: 0;
+        right: -100%; /* Shuru me screen se bahar rahega */
+        width: 260px;
+        height: 100vh;
+        padding-top: 100px;
+        
+        background: rgba(3, 0, 20, 0.98);
+        backdrop-filter: blur(20px);
+        border-left: 1px solid var(--border);
+        z-index: 999;
+        transition: 0.4s ease-in-out;
+    }
+
+    /* Jab JS se active class add hogi tab menu andar aayega */
+    #nav-links.active {
+        right: 0;
+    }
+
+    /* Hero Section Core Fixes */
+    .hero {
+        min-height: auto;
+        padding-top: 130px;
+        align-items: center; /* Poora content center ho jaye */
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem; /* Text size chota kiya taaki screen se bahar na jaye */
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        max-width: 100%;
+        margin-bottom: 25px;
+    }
+
+    /* Image Section: Jo screen se bahar ja rahi thi */
+    #ii {
+        position: static !important; /* Saari negative left/right position khatam */
+        display: block;
+        width: 100%;
+        max-width: 320px; /* Mobile ke liye perfect size */
+        height: auto;
+        margin: 20px auto 0; /* Screen ke beech me lane ke liye */
+        transform: scale(1);
+    }
+
+    /* Image card animation fix */
+    .img-card {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    /* Skills Grid Fix */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr); /* 1 line me 2 cards aayenge */
+        gap: 15px;
+    }
+
+    .skill-card {
+        padding: 20px 15px;
+    }
+
+    .skill-card i {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+    }html, body {
+    max-width: 100%;
+    overflow-x: hidden; 
+    position: relative;
+}
+}
+
+
+
+    </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="scroll-progress"></div>
+<div class="bg-mesh"></div>
+
+<nav>
+<div class="logo">AYESHA MALIK</div>
+
+<!-- Burger Icon -->
+<div class="menu-icon" id="menu-icon">
+<i class="fas fa-bars"></i>
+</div>
+
+<!-- Nav Links -->
+<ul id="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Work</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content" style="display: flex; align-items: center; justify-content: space-between;">
+    
+    <div data-aos="fade-up">
+      <h2 data-aos="fade-right" style="color: var(--primary); font-size: 0.9rem; letter-spacing: 5px; margin-bottom: 20px;">SYSTEM ARCHITECT</h2>
+
+      <h1 data-aos="fade-up">Building <span style="color: var(--primary);">Digital</span> <br>Experiences.</h1>
+
+      <p data-aos="fade-up" data-aos-delay="200">I don’t just write code; I create digital solutions that are fast, responsive, and visually appealing. I have 3 years of experience in modern frontend technologies..</p>
+
+      <div data-aos="fade-up" data-aos-delay="300" style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="mailto:mubashir@email.com" class="btn" style="border: 1px solid var(--border); color: #fff;">Hire Me</a>
+      </div>
+    </div>
+
+    <div data-aos="zoom-in">
+      <img id="ii" src="WhatsApp_Image_2026-04-01_at_8.28.01_PM-removebg-preview.png">
+    </div>
+
+  </div>
+</section>
+<section id="about" style="background: rgba(255, 255, 255, 0.02); border-radius: 50px; margin: 0 5%; padding: 80px 5%;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; align-items: center;">
+
+<div data-aos="fade-right">
+<h2 style="font-size: 2.5rem; margin-bottom: 25px;">Who I Am <span style="color: var(--primary);">?</span></h2>
+
+<p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+My Name is  <strong>Ayesha Malik</strong>. I am a Full Stack Developer who handles both frontend and backend. I bridge the gap between design and logic. My focus is to build websites that are not only visually appealing but also smooth in performance and functionality.</p>
+
+<div style="display: flex; gap: 30px; margin-top: 30px;">
+<div><h3 style="color: var(--primary); font-size: 2rem;">3+</h3><p style="color: #64748b; font-size: 0.9rem;">Years of experience</p></div>
+<div style="width: 1px; background: var(--border);"></div>
+<div><h3 style="color: var(--accent); font-size: 2rem;">10+</h3><p style="color: #64748b; font-size: 0.9rem;">Projects Completed</p></div>
+</div>
+</div>
+
+<div class="hero-image" data-aos="zoom-in">
+<div class="img-card">
+<img src="TEACHER '.jpg" alt="Ayesha">
+</div>
+</div>
+
+</div>
+</section>
+<section id="skills">
+<h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 60px;" data-aos="fade-down">The <span style="color: var(--primary);"> Our Skill</span></h2>
+
+<div class="skills-grid">
+<div class="skill-card" data-aos="zoom-in" data-aos-delay="100"><i class="fab fa-html5"></i><h4>HTML5</h4></div>
+<div class="skill-card" data-aos="zoom-in" data-aos-delay="200"><i class="fab fa-css3-alt"></i><h4>CSS3</h4></div>
+<div class="skill-card" data-aos="zoom-in" data-aos-delay="300"><i class="fab fa-js"></i><h4>JavaScript</h4></div>
+<div class="skill-card" data-aos="zoom-in" data-aos-delay="400"><i class="fab fa-react"></i><h4>React JS</h4></div>
+<div class="skill-card" data-aos="zoom-in" data-aos-delay="500"><i class="fab fa-git-alt"></i><h4>Git Control</h4></div>
+</div>
+</section>
+<section id="services">
+<h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 60px;" data-aos="fade-up">My <span style="color: var(--primary);">Expertise</span></h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+<div class="service-box" data-aos="zoom-in"><i class="fas fa-laptop-code" style="color: var(--primary);"></i><h3>WebSite Desiging</h3><p>HTML5,CSS3 expert.</p></div>
+<div class="service-box" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-mobile-alt" style="color: var(--accent);"></i><h3>Responsive Design</h3><p>Mobile-first approach.</p></div>
+<div class="service-box" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-rocket" style="color: #ff4d4d;"></i><h3>Performance Audit</h3><p>Speed optimization.</p></div>
+<div class="service-box" data-aos="zoom-in" data-aos-delay="300"><i class="fas fa-vial" style="color: #00ff88;"></i><h3>UI/UX to Code</h3><p>Figma to React conversion.</p></div>
+</div>
+</section>
+
+
+<section id="projects">
+  <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 60px;">Selected <span style="color: var(--primary);">Creations</span></h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+    
+    <div class="project-card" data-aos="fade-up">
+      <img src="sk websiet.png" class="project-img">
+      <div class="project-overlay">
+        <span style="color: var(--primary); font-size: 0.8rem; font-weight: bold;">WEB APP</span>
+        <h3 style="font-size: 1.5rem; margin: 10px 0;">Sreak And Juics</h3>
+          
+        <a href="https://hassan2507b.github.io/Shreak-And-Juics/" target="_blank" style="color: #fff; text-decoration: none; font-weight: bold; display: inline-block;">
+    View Details <i class="fas fa-arrow-right"></i>
+</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+      <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg" class="project-img">
+      <div class="project-overlay">
+        <span style="color: var(--accent); font-size: 0.8rem; font-weight: bold;">SaaS</span>
+        <h3 style="font-size: 1.5rem; margin: 10px 0;">FinTech Dashboard</h3>
+        <p style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 20px;">Data visualization using Chart.js and Next.js.</p>
+        <a href="#" style="color: #fff; text-decoration: none; font-weight: bold;">Live Demo <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+<footer style="text-align: center; padding: 100px 10%; border-top: 1px solid var(--border);">
+<h2 style="font-size: 3rem; margin-bottom: 20px;">Let's Create <span style="color: var(--primary);">Impact.</span></h2>
+<a href="mailto:ayesha@email.com" class="btn btn-primary">Start a Project</a>
+<div style="margin-top: 60px; display: flex; justify-content: center; gap: 30px; font-size: 1.5rem;">
+<a href="#" style="color: #94a3b8;"><i class="fab fa-github"></i></a>
+<a href="#" style="color: #94a3b8;"><i class="fab fa-linkedin"></i></a>
+</div>
+<p style="margin-top: 40px; color: #475569; font-size: 0.8rem;">© 2026 Ayesha Malik.</p>
+</footer>
+
+<a href="https://wa.me/92302    2631884" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+const menuIcon = document.getElementById('menu-icon');
+const navLinks = document.getElementById('nav-links');
+const icon = menuIcon.querySelector('i');
+
+menuIcon.addEventListener('click', () => {
+navLinks.classList.toggle('active');
+
+if (navLinks.classList.contains('active')) {
+icon.classList.remove('fa-bars');
+icon.classList.add('fa-xmark');
+} else {
+icon.classList.remove('fa-xmark');
+icon.classList.add('fa-bars');
+}
+});
+
+AOS.init({ duration: 1000, once: false });
+
+const cursor = document.getElementById('cursor');
+
+document.addEventListener('mousemove', (e) => {
+cursor.style.left = e.clientX + 'px';
+cursor.style.top = e.clientY + 'px';
+});
+
+document.querySelectorAll('.skill-card, .project-card, .service-box').forEach(card => {
+card.addEventListener('mousemove', (e) => {
+const rect = card.getBoundingClientRect();
+const x = (e.clientX - rect.left) / rect.width - 0.5;
+const y = (e.clientY - rect.top) / rect.height - 0.5;
+card.style.transform = `perspective(1000px) rotateX(${y * -10}deg) rotateY(${x * 10}deg) translateY(-5px)`;
+});
+
+card.addEventListener('mouseleave', () => {
+card.style.transform = 'none';
+});
+});
+
+window.onscroll = () => {
+let winScroll = document.documentElement.scrollTop;
+let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+document.getElementById("scroll-progress").style.width = (winScroll / height) * 100 + "%";
+};
+
+</script>
+
+</body>
+</html>
